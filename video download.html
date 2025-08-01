@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YouTube Video Downloader</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    input { width: 300px; padding: 10px; }
+    button { padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <h1>YouTube Video Downloader</h1>
+  <input id="videoUrl" type="text" placeholder="Paste YouTube video URL" />
+  <button onclick="getDownloadLink()">Get Download Link</button>
+
+  <div id="result" style="margin-top:20px;"></div>
+
+  <script>
+    async function getDownloadLink() {
+      const url = document.getElementById('videoUrl').value;
+      const res = await fetch('/api/download', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url })
+      });
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('result').innerHTML =
+          `<a href="${data.downloadUrl}" download>Download Video</a>`;
+      } else {
+        document.getElementById('result').innerText = 'Error: ' + data.error;
+      }
+    }
+  </script>
+</body>
+</html>
